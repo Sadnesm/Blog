@@ -1,0 +1,63 @@
+{% load static %} <!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Новостной Блог{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <img src="{% static 'images/logo.png' %}" alt="Logo" width="50">
+        <nav>
+            <a href="{% url 'home' %}">Главная</a>
+            <a href="{% url 'articles' %}">Все новости</a>
+            <a href="{% url 'feedback' %}">Обратная связь</a>
+            {% if user.is_authenticated %}
+            <a href="{% url 'create_article' %}">Создать статью</a>
+            {% else %}
+            <a href="{% url 'register' %}">Регистрация</a>
+            <a href="{% url 'login' %}">Войти</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; Новостной Блог :3</p>
+    </footer>
+
+    <script>
+        async function autoRefreshSession() {
+            const refreshToken = localStorage.getItem('refresh_token');
+            if (!refreshToken) return;
+    
+            console.log("Попытка автоматического обновления сессии...");
+    
+            try {
+                const response = await fetch('/api/v1/token/refresh/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ refresh: refreshToken })
+                });
+    
+                if (response.ok) {
+                    const data = await response.json();
+                    localStorage.setItem('access_token', data.access);
+                    console.log("Доступ продлен успешно (JWT Access Token обновлен)");
+                } else {
+                    console.warn("Не удалось обновить токен. Возможно, Refresh Token истек.");
+                }
+            } catch (error) {
+                console.error("Ошибка сети при обновлении токена:", error);
+            }
+        }
+        setInterval(autoRefreshSession, 4 * 60 * 1000);
+        document.addEventListener('DOMContentLoaded', autoRefreshSession);
+    </script>
+</body>
+</html>

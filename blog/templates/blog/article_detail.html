@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h1>{{ article.title }}</h1>
+    <p><i>Категория: {{ article.category }} | Автор: {{ article.author.name }}</i>
+    </p>
+    <div class="article-text">{{ article.text }}</div>
+    <p>
+        {% if user.is_authenticated and article.author.user == user %}
+            <a href="{% url 'edit_article' article.id %}" class="btn btn-warning">Редактировать статью</a>
+        {% endif %}
+    </p>
+    <hr>
+    <h3>Комментарии:</h3>
+    {% for comment in comments %}
+        <p><strong>{{ comment.author_name }}</strong> ({{ comment.date }}):<br>{{ comment.text }}</p>
+    {% empty %}
+        <p>Комментариев пока нет. Будьте первым!</p>
+    {% endfor %}
+
+    <h4>Оставить комментарий:</h4>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Отправить</button>
+    </form>
+{% endblock %}
