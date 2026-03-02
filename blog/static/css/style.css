@@ -1,66 +1,153 @@
-/* 1. Общие настройки и переменные */
+/* 1. Переменные и базовые настройки */
 :root {
-    --primary-color: #34495e;
+    --primary-color: #2c3e50;
     --accent-color: #3498db;
-    --success-color: #27ae60;
-    --bg-color: #f4f7f6;         
-    --card-bg: #ffffff;          
+    --success-color: #2ecc71;
+    --danger-color: #e74c3c;
+    --bg-color: #f4f7f6;
+    --card-bg: #ffffff;
     --text-main: #2c3e50;
     --text-muted: #7f8c8d;
+    --nav-height: 70px;
+}
+
+* {
+    box-sizing: border-box;
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Segoe UI', Roboto, -apple-system, sans-serif;
     background-color: var(--bg-color);
     color: var(--text-main);
     margin: 0;
     line-height: 1.6;
 }
 
+/* 2. Шапка и Навигация */
 header {
     background-color: var(--primary-color);
-    padding: 1rem 5%;
+    min-height: var(--nav-height);
+    padding: 10px 5%;
     display: flex;
-    justify-content: space-between;
     align-items: center;
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
-header a {
-    color: white;
+.navbar {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.nav-links, .user-menu {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.nav-links a, .user-menu a:not(.btn) {
+    color: #ecf0f1;
     text-decoration: none;
-    margin-left: 20px;
     font-weight: 500;
-    transition: color 0.3s;
+    transition: color 0.3s ease;
 }
 
-header a:hover {
+.nav-links a:hover, .user-menu a:not(.btn):hover {
     color: var(--accent-color);
 }
 
+/* Приветствие пользователя */
+.user-greeting {
+    color: #bdc3c7;
+    font-size: 0.95rem;
+    white-space: nowrap;
+}
+
+.user-greeting strong {
+    color: #ffffff;
+}
+
+/* ИСПРАВЛЕНИЕ: Форма выхода в шапке не должна иметь стилей обычной формы */
+.logout-form {
+    display: flex;
+    align-items: center;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    width: auto !important;
+    max-width: none !important;
+}
+
+/* 3. Кнопки */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: none;
+    font-family: inherit;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    color: white !important; /* Важно для ссылок-кнопок */
+}
+
+.btn-primary:hover {
+    background-color: #2980b9;
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+}
+
+.btn-danger {
+    background-color: transparent;
+    border: 1px solid var(--danger-color);
+    color: var(--danger-color) !important;
+}
+
+.btn-danger:hover {
+    background-color: var(--danger-color);
+    color: white !important;
+}
+
+/* 4. Основной контент */
 .container {
-    width: 90%;
     max-width: 1100px;
+    width: 95%;
     margin: 2rem auto;
-    min-height: 80vh;
+}
+
+main {
+    min-height: calc(100vh - var(--nav-height) - 180px);
 }
 
 .article-card {
     background: var(--card-bg);
-    border-radius: 8px;
-    padding: 20px;
+    border-radius: 12px;
+    padding: 25px;
     margin-bottom: 25px;
     box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-    transition: transform 0.2s;
+    transition: transform 0.3s ease;
 }
 
 .article-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
-}
-
-.article-card h2 {
-    margin-top: 0;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
 }
 
 .article-card h2 a {
@@ -72,72 +159,73 @@ header a:hover {
     background-color: var(--success-color);
     color: white;
     padding: 3px 10px;
-    font-size: 0.75rem;
-    border-radius: 20px;
+    font-size: 0.65rem;
+    border-radius: 50px;
     text-transform: uppercase;
+    font-weight: bold;
     margin-left: 10px;
 }
 
-form {
+/* 5. Формы контента (Feedback, Login, Article) */
+/* ИСПРАВЛЕНИЕ: Стили применяются только к формам внутри main */
+main form {
     background: var(--card-bg);
-    padding: 30px;
-    border-radius: 8px;
+    padding: 40px;
+    border-radius: 12px;
     max-width: 500px;
-    margin: 0 auto;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    margin: 2rem auto;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
 }
 
-form p {
+main form p {
     margin-bottom: 15px;
 }
 
 input, textarea, select {
     width: 100%;
-    padding: 10px;
+    padding: 12px;
     margin-top: 5px;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    box-sizing: border-box;
+    border: 1px solid #dcdde1;
+    border-radius: 6px;
+    font-size: 1rem;
 }
 
-
-.btn {
-    display: inline-block;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    text-decoration: none;
-    font-weight: bold;
-    transition: background 0.3s;
+input:focus {
+    border-color: var(--accent-color);
+    outline: none;
 }
 
-.btn-primary { background-color: var(--accent-color); color: white; }
-.btn-primary:hover { background-color: #2980b9; }
-
-.btn-danger { background-color: #e74c3c; color: white; }
-.btn-danger:hover { background-color: #c0392b; }
-
-
+/* 6. Комментарии */
 .comment-section {
     margin-top: 40px;
-    border-top: 2px solid #eee;
     padding-top: 20px;
+    border-top: 1px solid #eee;
 }
 
 .comment {
-    background: #f9f9f9;
+    background: #fff;
     padding: 15px;
-    border-left: 4px solid var(--accent-color);
+    border-radius: 8px;
     margin-bottom: 10px;
-    border-radius: 0 4px 4px 0;
+    border-left: 4px solid var(--accent-color);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
 }
 
-
+/* 7. Подвал */
 footer {
     background: var(--primary-color);
     color: #bdc3c7;
     text-align: center;
-    padding: 20px 0;
-    margin-top: 40px;
+    padding: 30px 0;
+    margin-top: 50px;
 }
+
+/* Messages */
+.messages p {
+    padding: 15px;
+    border-radius: 6px;
+    color: white;
+    margin-bottom: 10px;
+}
+.success { background-color: var(--success-color); }
+.error { background-color: var(--danger-color); }

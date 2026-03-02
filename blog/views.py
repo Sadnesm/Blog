@@ -2,13 +2,12 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.contrib import messages
-from .models import Article, UserProfile
+from .models import Article, UserProfile, Comment
 from .forms import ArticleForm, CommentForm, FeedbackForm
 
-
 def home(request):
-    latest_articles = Article.objects.all().order_by('-created_date')[:5] 
-    return render(request, 'blog/home.html', {'articles': latest_articles})
+    articles = Article.objects.all().order_by('-created_date')[:5]
+    return render(request, 'blog/home.html', {'articles': articles})
 
 def about(request):
     return render(request, 'blog/about.html')
@@ -17,7 +16,8 @@ def contact(request):
     return render(request, 'blog/contact.html')
 
 def news_detail(request, id):
-    return render(request, 'blog/news_detail.html', {'id': id})
+    article = get_object_or_404(Article, id=id)
+    return render(request, 'blog/news_detail.html', {'article': article})
 
 def feedback(request):
     if request.method == 'POST':
@@ -36,8 +36,25 @@ def article_list(request, category=None):
             return render(request, 'blog/error.html', {'message': f"Категория '{category}' не найдена."}, status=404)
     else:
         articles = Article.objects.all()
-    
     return render(request, 'blog/articles.html', {'articles': articles, 'category': category})
+
+def article_detail(request, id):
+    article = get_object_or_404(Article, id=id)
+    comments = article.comments.all()
+    if request.method == 'POST':
+        form = CommentForm(request.POST)
+        if form.is_valid():
+            comment = form.save(commit=False)
+            comment.article = article
+            comment.save()
+            return redirect('article_detail', id=id)
+    else:
+        form = CommentForm()
+    return render(request, 'blog/article_detail.html', {
+        'article': article,
+        'comments': comments,
+        'form': form
+    })
 
 @login_required
 def create_article(request):
@@ -45,10 +62,16 @@ def create_article(request):
         form = ArticleForm(request.POST)
         if form.is_valid():
             article = form.save(commit=False)
+            
+            # Исправленная логика: ищем профиль по связи с user, а не по email
             profile, created = UserProfile.objects.get_or_create(
-                email=request.user.email,
-                defaults={'name': request.user.username}
+                user=request.user,
+                defaults={
+                    'name': request.user.username,
+                    'email': request.user.email
+                }
             )
+            
             article.author = profile
             article.save()
             return redirect('articles')
@@ -59,42 +82,21 @@ def create_article(request):
 @login_required
 def edit_article(request, article_id):
     article = get_object_or_404(Article, id=article_id)
-
     if article.author.user != request.user:
         raise PermissionDenied("Вы не можете редактировать чужую статью!")
-
     if request.method == 'POST':
         form = ArticleForm(request.POST, instance=article)
         if form.is_valid():
             form.save()
-            return redirect('article_detail', article_id=article.id)
+            return redirect('article_detail', id=article.id)
     else:
         form = ArticleForm(instance=article)
-    
-    return render(request, 'blog/edit_article.html', {'form': form, 'article': article})
+    return render(request, 'blog/article_form.html', {'form': form, 'article': article, 'title': 'Редактировать статью'})
 
 @login_required
 def delete_article(request, id):
     article = get_object_or_404(Article, id=id)
+    if article.author.user != request.user:
+        raise PermissionDenied("Вы не можете удалить чужую статью!")
     article.delete()
     return redirect('articles')
-
-def article_detail(request, id):
-    article = get_object_or_404(Article, id=id)
-    comments = article.comments.all()
-    
-    if request.method == 'POST':
-        form = CommentForm(request.POST)
-        if form.is_valid():
-            comment = form.save(commit=False)
-            comment.article = article
-            comment.save()
-            return redirect('article_detail', id=id)
-    else:
-        form = CommentForm()
-        
-    return render(request, 'blog/article_detail.html', {
-        'article': article,
-        'comments': comments,
-        'form': form
-    })

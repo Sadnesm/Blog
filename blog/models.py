@@ -17,7 +17,7 @@ class Article(models.Model):
     text = models.TextField()
     category = models.CharField(max_length=100, default='general')
     created_date = models.DateTimeField(default=timezone.now)
-    author = models.ForeignKey(UserProfile, on_delete=models.CASCADE)
+    author = models.ForeignKey(UserProfile, on_delete=models.CASCADE, related_name='articles')
 
     @property
     def is_new(self):
