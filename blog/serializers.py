@@ -18,8 +18,9 @@ class ArticleSerializer(serializers.ModelSerializer):
     class Meta:
         model = Article
         fields = ['id', 'title', 'text', 'category', 'created_date', 'author', 'author_name', 'comments']
+        read_only_fields = ['author'] 
 
     def validate_title(self, value):
-        if len(value) < 5:
-            raise serializers.ValidationError("Заголовок должен быть не короче 5 символов")
+        if len(value) < 3:
+            raise serializers.ValidationError("Заголовок должен быть не короче 3 символов")
         return value

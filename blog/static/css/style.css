@@ -63,7 +63,6 @@ header {
     color: var(--accent-color);
 }
 
-/* Приветствие пользователя */
 .user-greeting {
     color: #bdc3c7;
     font-size: 0.95rem;
@@ -74,7 +73,6 @@ header {
     color: #ffffff;
 }
 
-/* ИСПРАВЛЕНИЕ: Форма выхода в шапке не должна иметь стилей обычной формы */
 .logout-form {
     display: flex;
     align-items: center;
@@ -106,7 +104,7 @@ header {
 
 .btn-primary {
     background-color: var(--accent-color);
-    color: white !important; /* Важно для ссылок-кнопок */
+    color: white !important;
 }
 
 .btn-primary:hover {
@@ -167,7 +165,6 @@ main {
 }
 
 /* 5. Формы контента (Feedback, Login, Article) */
-/* ИСПРАВЛЕНИЕ: Стили применяются только к формам внутри main */
 main form {
     background: var(--card-bg);
     padding: 40px;
@@ -228,4 +225,19 @@ footer {
     margin-bottom: 10px;
 }
 .success { background-color: var(--success-color); }
-.error { background-color: var(--danger-color); }
+.auth-container {
+    max-width: 400px;
+    margin: 50px auto;
+    text-align: center;
+}
+
+.auth-form .form-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.error {
+    color: var(--danger-color);
+    margin-top: 10px;
+    font-weight: bold;
+}

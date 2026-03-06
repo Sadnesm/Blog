@@ -1,24 +1,22 @@
-from django.urls import path
+from django.urls import path, include, re_path
 from . import views, views_auth
+from rest_framework_simplejwt.views import (
+    TokenObtainPairView,
+    TokenRefreshView,
+)
 
 urlpatterns = [
-
     path('', views.home, name='home'),
+    
+    path('api/', include('blog.api_urls')),
+    
+    path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
+    path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+
     path('about/', views.about, name='about'),
     path('contact/', views.contact, name='contact'),
     path('feedback/', views.feedback, name='feedback'),
-    path('news/<int:id>/', views.news_detail, name='news_detail'),
 
-    path('articles/', views.article_list, name='articles'),
-    path('articles/category/<str:category>/', views.article_list, name='articles_by_category'),
-    
-    path('create-article/', views.create_article, name='create_article'),
-    path('article/<int:article_id>/edit/', views.edit_article, name='edit_article'),
-    path('delete-article/<int:id>/', views.delete_article, name='delete_article'),
-    
-    path('article/<int:id>/', views.article_detail, name='article_detail'),
 
-    path('register/', views_auth.register, name='register'),
-    path('login/', views_auth.user_login, name='login'),
-    path('logout/', views_auth.user_logout, name='logout'),
+    re_path(r'^(?!api|admin|static|media).*$', views.home),
 ]

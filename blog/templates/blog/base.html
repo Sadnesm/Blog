@@ -1,0 +1,62 @@
+<!DOCTYPE html>{% load static %}
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Новостной Блог | Lab 6 SPA</title>
+    
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=1.2">
+    
+    <link rel="icon" href="{% static 'images/favicon.ico' %}" type="image/x-icon">
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <div class="nav-brand">
+                <a href="/" data-link>
+                    <img src="{% static 'images/logo.png' %}" alt="Logo" height="40">
+                </a>
+            </div>
+            
+            <nav class="nav-links">
+                <a href="/" data-link>Главная</a>
+                <a href="/articles" data-link>Все новости</a>
+                <a href="/feedback" data-link>Обратная связь</a>
+            </nav>
+        
+            <div class="user-menu">
+                <div class="loader-sm"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <p class="{{ message.tags }}">{{ message.message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}
+            <div id="app-root">
+                </div>
+        {% endblock %}
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Новостной Блог :3</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/api.js' %}"></script>
+    <script src="{% static 'js/app.js' %}"></script>
+    <script src="{% static 'js/router.js' %}"></script>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

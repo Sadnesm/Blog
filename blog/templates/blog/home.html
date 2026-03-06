@@ -1,17 +1,12 @@
-{% extends 'base.html' %}
+{% extends "blog/base.html" %}
+{% load static %}
+
 {% block content %}
-    <h1>Добро пожаловать в Новостной Блог!</h1> <ul>
-        {% for article in articles %}
-            <div class="post">
-                <h2><a href="{% url 'article_detail' article.id %}">{{ article.title }}</a>
-                    {% if article.is_new %}
-                        <span class="badge-new">New!</span>
-                    {% endif %}
-                </h2>
-                <p>{{ article.text|truncatewords:20 }}</p>
-            </div>
-        {% empty %}
-            <p>Статей пока нет.</p>
-        {% endfor %}
-    </ul>
+    <div id="app-root"></div> 
+{% endblock %}
+
+{% block scripts %}
+    <script src="{% static 'js/api.js' %}"></script>
+    <script src="{% static 'js/router.js' %}"></script>
+    <script src="{% static 'js/app.js' %}"></script>
 {% endblock %}
