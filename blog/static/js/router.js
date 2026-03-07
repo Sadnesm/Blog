@@ -14,7 +14,6 @@ window.initRouter = function() {
         '/create': window.loadCreateArticleView
     };
 
-    // Обработка переходов
     window.handleRoute = function(path, id) {
         const view = window.routes[path] || window.routes['/'];
         view(id);
